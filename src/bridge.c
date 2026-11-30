@@ -782,7 +782,8 @@ void bridge__reload(void)
 	int j;
 
 	// destroy old bridges that dissappeared
-	for(i=0; i<db.bridge_count; i++){
+	// walk backwards: bridge__destroy() moves the last bridge into the freed slot
+	for(i=db.bridge_count-1; i>=0; i--){
 		for(j=0; j<db.config->bridge_count; j++){
 			if(!strcmp(db.bridges[i]->bridge->name, db.config->bridges[j]->name)){
 				break;
