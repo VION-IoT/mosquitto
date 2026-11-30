@@ -13,6 +13,7 @@ FROM alpine:${ALPINE_VERSION} AS build
 RUN apk add --no-cache \
         build-base \
         cjson-dev \
+        cjson-static \
         cmake \
         linux-headers \
         ninja \
@@ -50,15 +51,15 @@ RUN cd /stage/usr \
 
 FROM alpine:${ALPINE_VERSION}
 
-ARG VERSION=2.1.2-vion.1
+ARG VERSION=2.1.4-vion.1
 ARG SOURCE_COMMIT=unknown
 
 LABEL \
     org.opencontainers.image.title="vioniot/mosquitto" \
-    org.opencontainers.image.description="Eclipse Mosquitto 2.1.2 with four upstream Windows signal fixes backported (517ea607, 4cf0eb29, 8a67d1bb, 24c72a61). Same broker version as the VION Windows gateway." \
+    org.opencontainers.image.description="Eclipse Mosquitto 2.1.4 with a fix for a configuration reload that removes or changes more than one bridge. Same broker version as the VION Windows gateway." \
     org.opencontainers.image.vendor="VION IoT" \
     org.opencontainers.image.source="https://github.com/VION-IoT/mosquitto" \
-    org.opencontainers.image.url="https://github.com/VION-IoT/mosquitto/releases/tag/v2.1.2-vion.1" \
+    org.opencontainers.image.url="https://github.com/VION-IoT/mosquitto/releases/tag/v2.1.4-vion.1" \
     org.opencontainers.image.documentation="https://mosquitto.org/documentation/" \
     org.opencontainers.image.licenses="EPL-2.0 OR BSD-3-Clause" \
     org.opencontainers.image.base.name="docker.io/library/alpine" \

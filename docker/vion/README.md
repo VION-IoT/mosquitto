@@ -1,18 +1,16 @@
 # vioniot/mosquitto
 
 Minimal Mosquitto image built from this fork, so docker-based gateways run the **same broker
-version** as the Windows gateway: Eclipse Mosquitto 2.1.2 with four upstream fixes backported
-(`517ea607`, `4cf0eb29`, `8a67d1bb`, `24c72a61`).
-
-Two of those are Windows-only code paths and have no effect here. The image exists for version
-parity and a single source of truth, not because Linux needed the fix.
+version** as the Windows gateway: Eclipse Mosquitto 2.1.4 with one fix on top. Without it, a
+configuration reload that removes or changes more than one bridge leaves one of them running
+unchanged, and a later reload can crash the broker.
 
 ## Build
 
 ```
 docker build -f docker/vion/Dockerfile \
     --build-arg SOURCE_COMMIT=$(git rev-parse HEAD) \
-    -t vioniot/mosquitto:2.1.2-vion.1 .
+    -t vioniot/mosquitto:2.1.4-vion.1 .
 ```
 
 Multi-arch, matching the other VION images:
@@ -21,7 +19,7 @@ Multi-arch, matching the other VION images:
 docker buildx build -f docker/vion/Dockerfile \
     --platform linux/amd64,linux/arm64,linux/arm/v7 \
     --build-arg SOURCE_COMMIT=$(git rev-parse HEAD) \
-    -t vioniot/mosquitto:2.1.2-vion.1 --push .
+    -t vioniot/mosquitto:2.1.4-vion.1 --push .
 ```
 
 ## What is in it
@@ -46,7 +44,7 @@ listener plus `password_file` and `acl_file`:
 docker run -d --name mosquitto \
     -v /srv/mosquitto/config:/mosquitto/config \
     -v /srv/mosquitto/data:/mosquitto/data \
-    -p 1883:1883 vioniot/mosquitto:2.1.2-vion.1
+    -p 1883:1883 vioniot/mosquitto:2.1.4-vion.1
 ```
 
 Mounted files should be owned by uid 1883. Mosquitto currently warns when they are not, and
